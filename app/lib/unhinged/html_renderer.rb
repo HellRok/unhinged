@@ -40,11 +40,11 @@ module Unhinged
 
         $$.m(tag, flattened_opts, block.call).to_n
 
-      elsif tag.is_a?(Proc)
-        $$.m(tag, opts, block.call).to_n
+      elsif tag.is_a?(Unhinged::Component)
+        $$.m($$[:UnhingedInstanceComponent], { instance: tag }, block.call).to_n
 
       else
-        $$.m($$[:UnhingedInstanceComponent], { instance: tag }, block.call).to_n
+        $$.m(tag, opts, block.call).to_n
       end
     end
 
